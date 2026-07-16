@@ -12,6 +12,7 @@ import { checkIn } from "./helpers";
 import { OPPORTUNITY_PRIORITY, OPPORTUNITY_STATUS } from "./enums";
 import { externalListings } from "./external-listings";
 import { users } from "./users";
+import type { ScoreDetailItem } from "@/lib/scoring/types";
 
 // Uma oportunidade por external_listing (1:1) — a ausência de qualquer
 // property_matches acima do threshold de correspondência é o próprio sinal
@@ -27,7 +28,7 @@ export const opportunities = pgTable(
     score: smallint("score").notNull(),
     // Array de { key, label, direction, points, triggered, explanation } —
     // é o "Score: 82 / +25 ..." mostrado na UI (docs/scoring-model.md).
-    scoreDetails: jsonb("score_details").notNull().default([]),
+    scoreDetails: jsonb("score_details").$type<ScoreDetailItem[]>().notNull().default([]),
     priority: text("priority").notNull(),
     status: text("status").notNull().default("nova"),
     assignedUserId: uuid("assigned_user_id").references(() => users.id),
