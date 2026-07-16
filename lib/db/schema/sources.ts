@@ -22,7 +22,7 @@ export const sources = pgTable(
     notes: text("notes"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [
+  () => [
     check("sources_source_type_check", checkIn("source_type", SOURCE_TYPE)),
     check("sources_integration_type_check", checkIn("integration_type", INTEGRATION_TYPE)),
     check("sources_frequency_check", checkIn("frequency", SOURCE_FREQUENCY)),

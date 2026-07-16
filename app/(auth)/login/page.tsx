@@ -19,7 +19,7 @@ export default async function LoginPage({
         <Logo variant="horizontal" priority className="w-44" />
         <div className="max-w-sm">
           <p className="font-heading text-3xl leading-snug italic">
-            "Inteligência de mercado para quem já lidera o mercado."
+            &ldquo;Inteligência de mercado para quem já lidera o mercado.&rdquo;
           </p>
           <p className="mt-6 text-sm tracking-wide text-background/60 uppercase">
             Radar de oportunidades · On&apos;Haus

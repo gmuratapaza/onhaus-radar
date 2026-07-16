@@ -14,7 +14,7 @@ export const users = pgTable(
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [check("users_role_check", checkIn("role", USER_ROLES))],
+  () => [check("users_role_check", checkIn("role", USER_ROLES))],
 );
 
 // Sessões de login próprias (sem provedor externo). `id` é o hash SHA-256 do

@@ -13,8 +13,9 @@ function closenessRatio(a?: number | null, b?: number | null, tolerance = 0.15):
   if (a == null || b == null) return null;
   if (a === 0 && b === 0) return 1;
   const diff = Math.abs(a - b) / Math.max(a, b, 1);
+  if (diff <= tolerance) return 1;
   if (diff >= 1) return 0;
-  return Math.max(0, 1 - diff);
+  return Math.max(0, 1 - (diff - tolerance) / (1 - tolerance));
 }
 
 function exactOrClose(a?: number | null, b?: number | null): number | null {

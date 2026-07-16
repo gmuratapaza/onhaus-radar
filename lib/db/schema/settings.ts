@@ -4,7 +4,7 @@ import { SCORE_WEIGHT_DIRECTION } from "./enums";
 import { users } from "./users";
 
 // Pesos editáveis do motor de score (lib/scoring). A lógica de cada regra
-// vive em código (lib/scoring/rules/*.ts); o admin ajusta apenas o peso.
+// vive em código (lib/scoring/rules.ts); o admin ajusta apenas o peso.
 export const scoreWeights = pgTable(
   "score_weights",
   {
@@ -17,7 +17,7 @@ export const scoreWeights = pgTable(
     updatedBy: uuid("updated_by").references(() => users.id),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
-  (table) => [check("score_weights_direction_check", checkIn("direction", SCORE_WEIGHT_DIRECTION))],
+  () => [check("score_weights_direction_check", checkIn("direction", SCORE_WEIGHT_DIRECTION))],
 );
 
 // Configurações genéricas: thresholds de decisão do matching, faixas de

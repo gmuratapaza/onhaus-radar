@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Projeto separado (Vite/React), não faz parte do On'Haus Radar:
+    "radar-imobiliario/**",
   ]),
 ]);
 
