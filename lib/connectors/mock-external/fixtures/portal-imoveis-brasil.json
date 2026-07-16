@@ -1,0 +1,71 @@
+[
+  {
+    "externalCode": "PIB-10234",
+    "title": "Apartamento 3 dorms com vista panorâmica no Itaim Bibi",
+    "description": "Amplo apartamento reformado, 3 suítes, varanda gourmet, 2 vagas.",
+    "propertyType": "apartamento",
+    "purpose": "venda",
+    "price": 2450000,
+    "city": "São Paulo",
+    "neighborhood": "Itaim Bibi",
+    "addressText": "Rua Joaquim Floriano, 900",
+    "latitude": -23.5895,
+    "longitude": -46.6795,
+    "privateArea": 145,
+    "totalArea": 160,
+    "bedrooms": 3,
+    "suites": 3,
+    "bathrooms": 4,
+    "parkingSpaces": 2,
+    "advertiserName": "Imóveis Brasil Corretora",
+    "advertiserType": "agency",
+    "url": "https://www.portalimoveisbrasil.com.br/imovel/PIB-10234",
+    "mainImage": "https://images.example.com/pib-10234-1.jpg",
+    "images": ["https://images.example.com/pib-10234-1.jpg", "https://images.example.com/pib-10234-2.jpg"],
+    "publicationDate": "2026-07-10",
+    "contacts": [
+      {
+        "name": "Imóveis Brasil Corretora",
+        "phone": "(11) 3555-2200",
+        "contactType": "agency",
+        "source": "Portal Imóveis Brasil",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "externalCode": "PIB-10298",
+    "title": "Casa térrea 4 quartos com piscina no Alto de Pinheiros",
+    "description": "Casa térrea reformada, quintal amplo, piscina, churrasqueira.",
+    "propertyType": "casa",
+    "purpose": "venda",
+    "price": 4200000,
+    "city": "São Paulo",
+    "neighborhood": "Alto de Pinheiros",
+    "addressText": "Rua Cotoxó, 450",
+    "latitude": -23.5511,
+    "longitude": -46.7145,
+    "privateArea": 320,
+    "totalArea": 450,
+    "bedrooms": 4,
+    "suites": 2,
+    "bathrooms": 5,
+    "parkingSpaces": 4,
+    "advertiserName": "Marina Sales Imóveis",
+    "advertiserType": "broker",
+    "url": "https://www.portalimoveisbrasil.com.br/imovel/PIB-10298",
+    "mainImage": "https://images.example.com/pib-10298-1.jpg",
+    "images": ["https://images.example.com/pib-10298-1.jpg"],
+    "publicationDate": "2026-07-14",
+    "contacts": [
+      {
+        "name": "Marina Sales",
+        "phone": "(11) 98888-1122",
+        "whatsapp": "(11) 98888-1122",
+        "contactType": "broker",
+        "source": "Portal Imóveis Brasil",
+        "confidence": 0.8
+      }
+    ]
+  }
+]

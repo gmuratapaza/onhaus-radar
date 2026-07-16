@@ -1,0 +1,37 @@
+[
+  {
+    "externalCode": "VA-551",
+    "title": "Cobertura duplex 4 suítes no Jardim Europa",
+    "description": "Cobertura duplex com terraço, piscina privativa e vista livre.",
+    "propertyType": "cobertura",
+    "purpose": "venda",
+    "price": 8900000,
+    "city": "São Paulo",
+    "neighborhood": "Jardim Europa",
+    "addressText": "Alameda Gabriel Monteiro da Silva, 1200",
+    "latitude": -23.5678,
+    "longitude": -46.6712,
+    "privateArea": 410,
+    "totalArea": 520,
+    "bedrooms": 4,
+    "suites": 4,
+    "bathrooms": 6,
+    "parkingSpaces": 5,
+    "advertiserName": "Vista Alta Imóveis",
+    "advertiserType": "agency",
+    "url": "https://www.vistaaltaimoveis.com.br/cobertura/VA-551",
+    "mainImage": "https://images.example.com/va-551-1.jpg",
+    "images": ["https://images.example.com/va-551-1.jpg", "https://images.example.com/va-551-2.jpg"],
+    "publicationDate": "2026-07-15",
+    "contacts": [
+      {
+        "name": "Vista Alta Imóveis",
+        "email": "contato@vistaaltaimoveis.com.br",
+        "phone": "(11) 3777-4400",
+        "contactType": "agency",
+        "source": "Vista Alta Imóveis",
+        "confidence": 0.85
+      }
+    ]
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "externalCode": null,
+    "title": "Apartamento 2 dorms direto com proprietário - Vila Madalena",
+    "description": "Vendo direto, sem intermediários. Apartamento reformado próximo ao metrô.",
+    "propertyType": "apartamento",
+    "purpose": "venda",
+    "price": 980000,
+    "city": "São Paulo",
+    "neighborhood": "Vila Madalena",
+    "addressText": "Rua Harmonia, 300",
+    "latitude": -23.5535,
+    "longitude": -46.6907,
+    "privateArea": 78,
+    "totalArea": 85,
+    "bedrooms": 2,
+    "suites": 1,
+    "bathrooms": 2,
+    "parkingSpaces": 1,
+    "advertiserName": "Roberto Lima",
+    "advertiserType": "owner",
+    "url": "https://www.classificadosimoveis.com.br/anuncio/998877",
+    "mainImage": "https://images.example.com/classificado-998877-1.jpg",
+    "images": ["https://images.example.com/classificado-998877-1.jpg"],
+    "publicationDate": "2026-07-13",
+    "contacts": [
+      {
+        "name": "Roberto Lima",
+        "phone": "(11) 97777-3344",
+        "whatsapp": "(11) 97777-3344",
+        "contactType": "owner_declared",
+        "source": "Classificados Imóveis",
+        "confidence": 0.6
+      }
+    ]
+  }
+]
