@@ -38,7 +38,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <TooltipProvider delayDuration={200}>
+        <TooltipProvider delay={200}>
           {children}
           <Toaster position="top-right" />
         </TooltipProvider>
