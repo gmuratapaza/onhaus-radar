@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Globe2 } from "lucide-react";
-import { DataTable } from "@/components/shared/data-table";
 import { FiltersBar, type FilterField } from "@/components/shared/filters-bar";
 import { PaginationBar } from "@/components/shared/pagination-bar";
 import { EmptyState } from "@/components/shared/empty-state";
-import { externalListingColumns } from "@/components/external-listings/columns";
+import { ExternalListingsTable } from "@/components/external-listings/listings-table";
 import { getExternalListingFilterOptions, listExternalListings } from "@/lib/queries/external-listings";
 import { COMPARISON_STATUS_LABELS, LISTING_STATUS_LABELS } from "@/lib/labels";
 import { COMPARISON_STATUS, LISTING_STATUS } from "@/lib/db/schema";
@@ -89,7 +88,7 @@ export default async function ExternalListingsPage({
           description="Cadastre fontes em Fontes e execute o radar para começar a coletar anúncios."
         />
       ) : (
-        <DataTable columns={externalListingColumns} data={rows} />
+        <ExternalListingsTable data={rows} />
       )}
 
       <PaginationBar page={page} pageCount={pageCount} totalItems={total} buildHref={buildHref} />

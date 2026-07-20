@@ -1,4 +1,3 @@
-import "server-only";
 import { and, eq, gte, lte } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { onhausProperties } from "@/lib/db/schema";

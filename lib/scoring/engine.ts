@@ -1,4 +1,3 @@
-import "server-only";
 import { db } from "@/lib/db/client";
 import { scoreWeights } from "@/lib/db/schema";
 import { buildScoringContext } from "./context";

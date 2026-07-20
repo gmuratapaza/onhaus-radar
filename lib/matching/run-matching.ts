@@ -1,4 +1,3 @@
-import "server-only";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { externalListings, propertyMatches } from "@/lib/db/schema";

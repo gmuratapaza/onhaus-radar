@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { GitCompareArrows } from "lucide-react";
-import { DataTable } from "@/components/shared/data-table";
 import { FiltersBar, type FilterField } from "@/components/shared/filters-bar";
 import { PaginationBar } from "@/components/shared/pagination-bar";
 import { EmptyState } from "@/components/shared/empty-state";
-import { matchColumns } from "@/components/matches/columns";
+import { MatchesTable } from "@/components/matches/matches-table";
 import { listMatches } from "@/lib/queries/matches";
 import { MATCH_DECISION_LABELS } from "@/lib/labels";
 import { MATCH_DECISION } from "@/lib/db/schema";
@@ -62,7 +61,7 @@ export default async function MatchesPage({
           description="Comparações são geradas automaticamente pelo motor de matching a cada execução do radar."
         />
       ) : (
-        <DataTable columns={matchColumns} data={rows} />
+        <MatchesTable data={rows} />
       )}
 
       <PaginationBar page={page} pageCount={pageCount} totalItems={total} buildHref={buildHref} />

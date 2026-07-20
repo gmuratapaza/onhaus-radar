@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { Contact } from "lucide-react";
-import { DataTable } from "@/components/shared/data-table";
 import { FiltersBar, type FilterField } from "@/components/shared/filters-bar";
 import { PaginationBar } from "@/components/shared/pagination-bar";
 import { EmptyState } from "@/components/shared/empty-state";
-import { getContactColumns } from "@/components/contacts/columns";
+import { ContactsTable } from "@/components/contacts/contacts-table";
 import { listContacts } from "@/lib/queries/contacts";
 import { getCurrentUser } from "@/lib/auth/current-user";
 import { isAtLeast } from "@/lib/auth/guards";
@@ -66,7 +65,7 @@ export default async function ContactsPage({
       {rows.length === 0 ? (
         <EmptyState icon={Contact} title="Nenhum contato encontrado" />
       ) : (
-        <DataTable columns={getContactColumns(canSeeDetails)} data={rows} />
+        <ContactsTable data={rows} canSeeDetails={canSeeDetails} />
       )}
 
       <PaginationBar page={page} pageCount={pageCount} totalItems={total} buildHref={buildHref} />

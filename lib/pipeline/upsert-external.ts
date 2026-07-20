@@ -1,4 +1,3 @@
-import "server-only";
 import { and, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { contacts, externalListings, priceHistory, propertyImages } from "@/lib/db/schema";

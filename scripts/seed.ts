@@ -7,8 +7,7 @@
  *
  * Uso: npm run db:seed
  */
-import { config } from "dotenv";
-config({ path: ".env.local" });
+import "./load-env";
 
 import { sql } from "drizzle-orm";
 import { db } from "@/lib/db/client";

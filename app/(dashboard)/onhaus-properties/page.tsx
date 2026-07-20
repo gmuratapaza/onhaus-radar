@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Building2, LayoutGrid, List } from "lucide-react";
-import { DataTable } from "@/components/shared/data-table";
 import { FiltersBar, type FilterField } from "@/components/shared/filters-bar";
 import { PaginationBar } from "@/components/shared/pagination-bar";
 import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
-import { onhausPropertyColumns } from "@/components/onhaus-properties/columns";
+import { OnhausPropertiesTable } from "@/components/onhaus-properties/properties-table";
 import { OnhausPropertyCard } from "@/components/onhaus-properties/property-card";
 import { getOnhausPropertyFilterOptions, listOnhausProperties } from "@/lib/queries/onhaus-properties";
 import { PROPERTY_STATUS_LABELS, PURPOSE_LABELS } from "@/lib/labels";
@@ -122,7 +121,7 @@ export default async function OnhausPropertiesPage({
           description="Ajuste os filtros ou aguarde a próxima execução do radar para coletar o site da On'Haus."
         />
       ) : view === "table" ? (
-        <DataTable columns={onhausPropertyColumns} data={rows} />
+        <OnhausPropertiesTable data={rows} />
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {rows.map((property) => (

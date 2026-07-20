@@ -1,4 +1,3 @@
-import "server-only";
 import { count, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { appSettings, contacts, externalListings, propertyMatches } from "@/lib/db/schema";
