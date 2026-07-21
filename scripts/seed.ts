@@ -3,7 +3,11 @@
  *
  * ATENÇÃO: este script trunca as tabelas da aplicação antes de inserir os
  * dados de exemplo — não rode contra um banco com dados reais. Sem dados
- * pessoais reais; tudo aqui é fictício.
+ * pessoais reais nos imóveis externos (simulados); tudo é fictício.
+ *
+ * Os imóveis On'Haus NÃO são semeados aqui — vêm do coletor real rodando
+ * contra onhausimob.com.br (`npm run scrape:onhaus`), para que a comparação
+ * com o estoque On'Haus seja sempre feita contra dados reais.
  *
  * Uso: npm run db:seed
  */
@@ -16,10 +20,8 @@ import {
   appSettings,
   contacts,
   externalListings,
-  onhausProperties,
   priceHistory,
   propertyImages,
-  radarRuns,
   scoreWeights,
   sources,
   users,
@@ -43,14 +45,14 @@ function capitalize(text: string) {
 }
 
 const NEIGHBORHOODS = [
-  { name: "Itaim Bibi", city: "São Paulo", lat: -23.5895, lng: -46.6795 },
-  { name: "Jardins", city: "São Paulo", lat: -23.567, lng: -46.6644 },
-  { name: "Vila Nova Conceição", city: "São Paulo", lat: -23.5865, lng: -46.6665 },
-  { name: "Alto de Pinheiros", city: "São Paulo", lat: -23.5511, lng: -46.7145 },
-  { name: "Jardim Europa", city: "São Paulo", lat: -23.5678, lng: -46.6712 },
-  { name: "Moema", city: "São Paulo", lat: -23.6003, lng: -46.6664 },
-  { name: "Vila Madalena", city: "São Paulo", lat: -23.5535, lng: -46.6907 },
-  { name: "Pinheiros", city: "São Paulo", lat: -23.5629, lng: -46.6821 },
+  { name: "Campeche", city: "Florianópolis", lat: -27.6767, lng: -48.4761 },
+  { name: "Novo Campeche", city: "Florianópolis", lat: -27.69, lng: -48.485 },
+  { name: "Rio Tavares", city: "Florianópolis", lat: -27.6398, lng: -48.4735 },
+  { name: "Lagoa da Conceição", city: "Florianópolis", lat: -27.6045, lng: -48.4739 },
+  { name: "Morro das Pedras", city: "Florianópolis", lat: -27.7333, lng: -48.51 },
+  { name: "Armação", city: "Florianópolis", lat: -27.7167, lng: -48.5044 },
+  { name: "Pântano do Sul", city: "Florianópolis", lat: -27.7809, lng: -48.5087 },
+  { name: "Ribeirão da Ilha", city: "Florianópolis", lat: -27.7333, lng: -48.5667 },
 ];
 
 const PROPERTY_TYPES = ["apartamento", "apartamento", "casa", "cobertura"];
@@ -102,147 +104,21 @@ async function main() {
   ]);
 
   console.log("Criando fontes...");
-  const [onhausSource, portalSource, agencySource, brokerSource, extraPortalSource] = await db
+  const [, portalSource, agencySource, brokerSource, extraPortalSource] = await db
     .insert(sources)
     .values([
-      { name: "On'Haus (site próprio)", domain: "www.onhaus.com.br", sourceType: "onhaus", integrationType: "site_publico", frequency: "daily" },
+      { name: "On'Haus (site próprio)", domain: "onhausimob.com.br", sourceType: "onhaus", integrationType: "site_publico", frequency: "daily" },
       { name: "Portal Imóveis Brasil", domain: "www.portalimoveisbrasil.com.br", sourceType: "portal", integrationType: "mock", frequency: "daily" },
       { name: "Vista Alta Imóveis", domain: "www.vistaaltaimoveis.com.br", sourceType: "agency", integrationType: "mock", frequency: "daily" },
       { name: "Classificados Imóveis (corretor autônomo)", domain: "www.classificadosimoveis.com.br", sourceType: "broker", integrationType: "mock", frequency: "weekly" },
-      { name: "SP Imóveis Premium", domain: "www.spimoveispremium.com.br", sourceType: "portal", integrationType: "mock", frequency: "daily" },
+      { name: "Ilha Sul Imóveis Premium", domain: "www.ilhasulimoveis.com.br", sourceType: "portal", integrationType: "mock", frequency: "daily" },
     ])
     .returning();
 
-  console.log("Criando imóveis On'Haus...");
-  const onhausRows = [];
-  for (let i = 0; i < 20; i++) {
-    const neighborhood = NEIGHBORHOODS[i % NEIGHBORHOODS.length];
-    const type = PROPERTY_TYPES[i % PROPERTY_TYPES.length];
-    const bedrooms = 2 + (i % 4);
-    const suites = Math.max(1, bedrooms - 1);
-    const totalArea = 70 + i * 16 + (type === "casa" ? 90 : 0);
-    const privateArea = Math.round(totalArea * 0.85);
-    const price = 750_000 + i * 175_000 + (type === "cobertura" ? 1_400_000 : 0);
-    const code = `OH-${1000 + i}`;
-    const status = i === 19 ? "inactive" : "active";
-
-    const [row] = await db
-      .insert(onhausProperties)
-      .values({
-        onhausCode: code,
-        title: `${capitalize(type)} ${bedrooms} dorms no ${neighborhood.name}`,
-        description: `${capitalize(type)} de alto padrão no ${neighborhood.name}, ${bedrooms} dormitórios sendo ${suites} suíte(s), acabamento premium e infraestrutura de lazer completa.`,
-        purpose: "venda",
-        propertyType: type,
-        price: String(price),
-        condominiumFee: type === "casa" ? null : String(Math.round(price * 0.0025)),
-        iptu: String(Math.round(price * 0.001)),
-        city: neighborhood.city,
-        neighborhood: neighborhood.name,
-        addressText: `Rua Exemplo ${100 + i}, ${neighborhood.name}`,
-        latitude: String(neighborhood.lat + jitter(0.004)),
-        longitude: String(neighborhood.lng + jitter(0.004)),
-        privateArea: String(privateArea),
-        totalArea: String(totalArea),
-        bedrooms,
-        suites,
-        bathrooms: bedrooms + 1,
-        parkingSpaces: 1 + (i % 3),
-        url: `https://www.onhaus.com.br/imovel/${code}`,
-        mainImage: `https://images.example.com/onhaus/${code}.jpg`,
-        photoCount: 2,
-        status,
-        firstSeenAt: daysAgo(20 + i * 4),
-        lastSeenAt: daysAgo(status === "inactive" ? 10 : 0),
-        lastCheckedAt: daysAgo(status === "inactive" ? 10 : 0),
-        propertyHash: `seed-onhaus-${code}`,
-      })
-      .returning();
-
-    await db.insert(propertyImages).values([
-      { onhausPropertyId: row.id, imageUrl: `https://images.example.com/onhaus/${code}-1.jpg`, sortOrder: 0 },
-      { onhausPropertyId: row.id, imageUrl: `https://images.example.com/onhaus/${code}-2.jpg`, sortOrder: 1 },
-    ]);
-
-    onhausRows.push({ row, neighborhood, type, bedrooms, suites, totalArea, price });
-  }
-
-  console.log("Registrando histórico de preço (On'Haus)...");
-  for (const i of [2, 7, 13]) {
-    const { row } = onhausRows[i];
-    const oldPrice = Number(row.price) + 120_000;
-    await db.insert(priceHistory).values({
-      propertyOrigin: "onhaus",
-      propertyId: row.id,
-      oldPrice: String(oldPrice),
-      newPrice: row.price,
-      detectedAt: daysAgo(6),
-    });
-  }
-
   const mockSources = [portalSource, agencySource, brokerSource, extraPortalSource];
-
-  console.log("Criando imóveis externos (próximos ao estoque On'Haus, para o motor de matching gerar duplicidades)...");
   const externalIds: string[] = [];
 
-  const DUPLICATE_INDEXES = [0, 2, 4, 6, 8, 10, 12, 14, 16, 18];
-  for (const [dupOrder, idx] of DUPLICATE_INDEXES.entries()) {
-    const { row, neighborhood, type, bedrooms, suites, totalArea, price } = onhausRows[idx];
-    const source = mockSources[dupOrder % mockSources.length];
-    const priceVariation = 1 + (Math.random() * 0.06 - 0.03);
-    const areaVariation = 1 + (Math.random() * 0.04 - 0.02);
-
-    const [listing] = await db
-      .insert(externalListings)
-      .values({
-        sourceId: source.id,
-        externalCode: `EXT-DUP-${dupOrder}`,
-        title: `${capitalize(type)} ${bedrooms} dormitórios em ${neighborhood.name}`,
-        description: `Excelente ${type} no ${neighborhood.name}, ${bedrooms} quartos, ${suites} suíte(s), ótima localização.`,
-        propertyType: type,
-        purpose: "venda",
-        price: String(Math.round(price * priceVariation)),
-        city: neighborhood.city,
-        neighborhood: neighborhood.name,
-        addressText: `Próximo à Rua Exemplo ${100 + idx}, ${neighborhood.name}`,
-        latitude: String(Number(row.latitude) + jitter(0.0015)),
-        longitude: String(Number(row.longitude) + jitter(0.0015)),
-        privateArea: String(Math.round(totalArea * 0.85 * areaVariation)),
-        totalArea: String(Math.round(totalArea * areaVariation)),
-        bedrooms,
-        suites,
-        bathrooms: bedrooms + 1,
-        parkingSpaces: 1 + (idx % 3),
-        advertiserName: source.name,
-        advertiserType: "agency",
-        url: `https://${source.domain}/imovel/dup-${dupOrder}`,
-        mainImage: `https://images.example.com/external/dup-${dupOrder}.jpg`,
-        firstSeenAt: daysAgo(3 + dupOrder),
-        lastSeenAt: daysAgo(0),
-        publicationDate: daysAgo(3 + dupOrder),
-        normalizedHash: `seed-dup-${dupOrder}`,
-      })
-      .returning();
-
-    await db.insert(propertyImages).values({
-      externalListingId: listing.id,
-      imageUrl: `https://images.example.com/external/dup-${dupOrder}-1.jpg`,
-      sortOrder: 0,
-    });
-
-    await db.insert(contacts).values({
-      externalListingId: listing.id,
-      name: source.name,
-      phone: "(11) 3000-0000",
-      contactType: "agency",
-      source: source.name,
-      confidence: "0.80",
-    });
-
-    externalIds.push(listing.id);
-  }
-
-  console.log("Criando imóveis externos independentes (oportunidades reais)...");
+  console.log("Criando imóveis externos independentes (oportunidades simuladas)...");
   const OPPORTUNITY_NEIGHBORHOODS = NEIGHBORHOODS;
   const CONTACT_SCENARIOS: Array<{
     contactType: "owner_declared" | "possible_owner" | "broker" | "agency" | "unconfirmed";
@@ -316,7 +192,7 @@ async function main() {
       await db.insert(contacts).values({
         externalListingId: listing.id,
         name: scenario.advertiserType === "owner" ? "Contato do proprietário" : source.name,
-        phone: scenario.contactType === "unconfirmed" ? null : "(11) 98000-0000",
+        phone: scenario.contactType === "unconfirmed" ? null : "(48) 98000-0000",
         email: scenario.contactType === "agency" ? "contato@example.com" : undefined,
         contactType: scenario.contactType,
         source: source.name,
@@ -342,18 +218,6 @@ async function main() {
     await runMatchingForListing(listingId);
     await runScoringForListing(listingId);
   }
-
-  console.log("Registrando execução de radar de exemplo...");
-  await db.insert(radarRuns).values({
-    sourceId: onhausSource.id,
-    runType: "full_pipeline",
-    status: "success",
-    startedAt: daysAgo(0),
-    finishedAt: new Date(),
-    listingsFound: onhausRows.length,
-    listingsCreated: onhausRows.length,
-    listingsUpdated: 0,
-  });
 
   console.log("Registrando eventos de histórico de exemplo...");
   await db.insert(activityLogs).values([

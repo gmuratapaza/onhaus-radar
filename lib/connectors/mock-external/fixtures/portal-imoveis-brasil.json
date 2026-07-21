@@ -1,16 +1,16 @@
 [
   {
     "externalCode": "PIB-10234",
-    "title": "Apartamento 3 dorms com vista panorâmica no Itaim Bibi",
+    "title": "Apartamento 3 dorms com vista panorâmica no Campeche",
     "description": "Amplo apartamento reformado, 3 suítes, varanda gourmet, 2 vagas.",
     "propertyType": "apartamento",
     "purpose": "venda",
     "price": 2450000,
-    "city": "São Paulo",
-    "neighborhood": "Itaim Bibi",
-    "addressText": "Rua Joaquim Floriano, 900",
-    "latitude": -23.5895,
-    "longitude": -46.6795,
+    "city": "Florianópolis",
+    "neighborhood": "Campeche",
+    "addressText": "Servidão dos Coqueiros, 900",
+    "latitude": -27.6767,
+    "longitude": -48.4761,
     "privateArea": 145,
     "totalArea": 160,
     "bedrooms": 3,
@@ -26,7 +26,7 @@
     "contacts": [
       {
         "name": "Imóveis Brasil Corretora",
-        "phone": "(11) 3555-2200",
+        "phone": "(48) 3555-2200",
         "contactType": "agency",
         "source": "Portal Imóveis Brasil",
         "confidence": 0.9
@@ -35,16 +35,16 @@
   },
   {
     "externalCode": "PIB-10298",
-    "title": "Casa térrea 4 quartos com piscina no Alto de Pinheiros",
+    "title": "Casa térrea 4 quartos com piscina no Morro das Pedras",
     "description": "Casa térrea reformada, quintal amplo, piscina, churrasqueira.",
     "propertyType": "casa",
     "purpose": "venda",
     "price": 4200000,
-    "city": "São Paulo",
-    "neighborhood": "Alto de Pinheiros",
-    "addressText": "Rua Cotoxó, 450",
-    "latitude": -23.5511,
-    "longitude": -46.7145,
+    "city": "Florianópolis",
+    "neighborhood": "Morro das Pedras",
+    "addressText": "Estrada Geral, 450",
+    "latitude": -27.7333,
+    "longitude": -48.51,
     "privateArea": 320,
     "totalArea": 450,
     "bedrooms": 4,
@@ -60,8 +60,8 @@
     "contacts": [
       {
         "name": "Marina Sales",
-        "phone": "(11) 98888-1122",
-        "whatsapp": "(11) 98888-1122",
+        "phone": "(48) 98888-1122",
+        "whatsapp": "(48) 98888-1122",
         "contactType": "broker",
         "source": "Portal Imóveis Brasil",
         "confidence": 0.8

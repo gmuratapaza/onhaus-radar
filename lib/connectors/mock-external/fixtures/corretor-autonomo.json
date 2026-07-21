@@ -1,16 +1,16 @@
 [
   {
     "externalCode": null,
-    "title": "Apartamento 2 dorms direto com proprietário - Vila Madalena",
-    "description": "Vendo direto, sem intermediários. Apartamento reformado próximo ao metrô.",
+    "title": "Apartamento 2 dorms direto com proprietário - Rio Tavares",
+    "description": "Vendo direto, sem intermediários. Apartamento reformado próximo à Lagoa da Conceição.",
     "propertyType": "apartamento",
     "purpose": "venda",
     "price": 980000,
-    "city": "São Paulo",
-    "neighborhood": "Vila Madalena",
-    "addressText": "Rua Harmonia, 300",
-    "latitude": -23.5535,
-    "longitude": -46.6907,
+    "city": "Florianópolis",
+    "neighborhood": "Rio Tavares",
+    "addressText": "Servidão das Palmeiras, 300",
+    "latitude": -27.6398,
+    "longitude": -48.4735,
     "privateArea": 78,
     "totalArea": 85,
     "bedrooms": 2,
@@ -26,8 +26,8 @@
     "contacts": [
       {
         "name": "Roberto Lima",
-        "phone": "(11) 97777-3344",
-        "whatsapp": "(11) 97777-3344",
+        "phone": "(48) 97777-3344",
+        "whatsapp": "(48) 97777-3344",
         "contactType": "owner_declared",
         "source": "Classificados Imóveis",
         "confidence": 0.6

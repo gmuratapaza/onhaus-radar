@@ -2,7 +2,7 @@ import { count, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { appSettings, contacts, externalListings, propertyMatches } from "@/lib/db/schema";
 
-const DEFAULT_PRIORITY_NEIGHBORHOODS = ["Itaim Bibi", "Jardins", "Vila Nova Conceição", "Alto de Pinheiros", "Jardim Europa"];
+const DEFAULT_PRIORITY_NEIGHBORHOODS = ["Campeche", "Novo Campeche", "Rio Tavares", "Lagoa da Conceição", "Morro das Pedras"];
 const DEFAULT_STRATEGIC_TICKET_MIN = 3_000_000;
 
 export async function buildScoringContext(listingId: string) {

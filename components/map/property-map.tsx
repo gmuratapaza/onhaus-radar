@@ -27,8 +27,8 @@ const ICONS = Object.fromEntries(
   Object.entries(KIND_COLORS).map(([kind, color]) => [kind, makeIcon(color)]),
 ) as Record<MapPoint["kind"], L.DivIcon>;
 
-// São Paulo como centro padrão até termos a cidade real do site da On'Haus.
-const DEFAULT_CENTER: [number, number] = [-23.5617, -46.6558];
+// Campeche (Sul da Ilha, Florianópolis) como centro padrão do mapa.
+const DEFAULT_CENTER: [number, number] = [-27.6767, -48.4761];
 
 export function PropertyMap({ points }: { points: MapPoint[] }) {
   const center: [number, number] = points.length > 0 ? [points[0].latitude, points[0].longitude] : DEFAULT_CENTER;

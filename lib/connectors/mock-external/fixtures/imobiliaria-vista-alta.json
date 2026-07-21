@@ -1,16 +1,16 @@
 [
   {
     "externalCode": "VA-551",
-    "title": "Cobertura duplex 4 suítes no Jardim Europa",
-    "description": "Cobertura duplex com terraço, piscina privativa e vista livre.",
+    "title": "Cobertura duplex 4 suítes na Lagoa da Conceição",
+    "description": "Cobertura duplex com terraço, piscina privativa e vista livre para a lagoa.",
     "propertyType": "cobertura",
     "purpose": "venda",
     "price": 8900000,
-    "city": "São Paulo",
-    "neighborhood": "Jardim Europa",
-    "addressText": "Alameda Gabriel Monteiro da Silva, 1200",
-    "latitude": -23.5678,
-    "longitude": -46.6712,
+    "city": "Florianópolis",
+    "neighborhood": "Lagoa da Conceição",
+    "addressText": "Rodovia Doutor Antônio Luz, 1200",
+    "latitude": -27.6045,
+    "longitude": -48.4739,
     "privateArea": 410,
     "totalArea": 520,
     "bedrooms": 4,
@@ -27,7 +27,7 @@
       {
         "name": "Vista Alta Imóveis",
         "email": "contato@vistaaltaimoveis.com.br",
-        "phone": "(11) 3777-4400",
+        "phone": "(48) 3777-4400",
         "contactType": "agency",
         "source": "Vista Alta Imóveis",
         "confidence": 0.85

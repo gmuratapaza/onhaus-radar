@@ -1,34 +1,30 @@
-import * as cheerio from "cheerio";
 import { fetchHtml } from "./fetch-html";
 import { parseOnhausListingHtml } from "./parser";
 import { normalizeOnhausListing } from "./normalize";
-import { ONHAUS_SELECTORS } from "./selectors";
+import { ONHAUS_SCRAPER_CONFIG } from "./selectors";
 import { sleep } from "../rate-limit";
 import type { NormalizedOnhausProperty, OnhausSourceConnector, ValidationResult } from "../types";
 
-const BASE_URL = process.env.ONHAUS_BASE_URL ?? "https://www.onhaus.com.br";
-const MIN_DELAY_MS = Number(process.env.SCRAPER_MIN_DELAY_MS ?? 1500);
-const MAX_PAGES = 200; // trava de segurança contra paginação infinita/quebrada
+const BASE_URL = process.env.ONHAUS_BASE_URL ?? "https://onhausimob.com.br";
+const MIN_DELAY_MS = Number(process.env.SCRAPER_MIN_DELAY_MS ?? 800);
+const MAX_PAGES = 60; // trava de segurança contra paginação infinita/quebrada
 
-// PLACEHOLDER: caminho e padrão de paginação do índice de busca pública —
-// ajustar assim que o domínio real puder ser inspecionado.
+/** Percorre a busca pública paginada e coleta as URLs de todos os anúncios.
+ * Para quando uma página não traz nenhum link novo (fim da paginação). */
 async function discoverListingUrls(limit?: number): Promise<string[]> {
   const urls = new Set<string>();
 
   for (let page = 1; page <= MAX_PAGES; page += 1) {
-    const pageUrl = `${BASE_URL}/imoveis?page=${page}`;
+    const pageUrl = `${BASE_URL}${ONHAUS_SCRAPER_CONFIG.searchPath}&${ONHAUS_SCRAPER_CONFIG.pageParam}=${page}`;
     const html = await fetchHtml(pageUrl);
-    const $ = cheerio.load(html);
-    const links = $(ONHAUS_SELECTORS.listingCardLink)
-      .map((_, el) => $(el).attr("href"))
-      .get()
-      .filter((href): href is string => Boolean(href));
 
-    if (links.length === 0) break;
-    for (const href of links) urls.add(new URL(href, BASE_URL).toString());
+    const before = urls.size;
+    for (const match of html.matchAll(ONHAUS_SCRAPER_CONFIG.listingLinkPattern)) {
+      urls.add(new URL(match[1], BASE_URL).toString());
+    }
 
+    if (urls.size === before) break; // página sem links novos = acabou
     if (limit && urls.size >= limit) break;
-    if ($(ONHAUS_SELECTORS.pagination.nextPageLink).length === 0) break;
 
     await sleep(MIN_DELAY_MS);
   }
@@ -55,7 +51,10 @@ export const onhausScraperConnector: OnhausSourceConnector = {
     const errors: string[] = [];
     if (!listing.title) errors.push("Título ausente.");
     if (!listing.url) errors.push("URL ausente.");
-    if (!listing.city) errors.push("Cidade ausente — verifique o seletor de cidade.");
+    if (!listing.onhausCode || listing.onhausCode === listing.url) {
+      errors.push("Código do imóvel não encontrado — verifique o marker em selectors.ts.");
+    }
+    if (!listing.city) errors.push("Cidade ausente.");
     return { valid: errors.length === 0, errors };
   },
 };

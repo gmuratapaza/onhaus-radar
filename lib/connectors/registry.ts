@@ -41,7 +41,7 @@ export function buildMockConnector(definition: (typeof MOCK_SOURCE_DEFINITIONS)[
 export const ONHAUS_SOURCE_DEFINITION = {
   key: "onhaus-scraper",
   name: "On'Haus (site próprio)",
-  domain: safeHostname(process.env.ONHAUS_BASE_URL ?? "https://www.onhaus.com.br"),
+  domain: safeHostname(process.env.ONHAUS_BASE_URL ?? "https://onhausimob.com.br"),
   sourceType: "onhaus" as const,
   integrationType: "site_publico" as const,
 };

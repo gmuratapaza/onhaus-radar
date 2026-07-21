@@ -41,7 +41,7 @@ export function LoginForm({ next }: { next?: string }) {
           id="email"
           type="email"
           autoComplete="email"
-          placeholder="voce@onhaus.com.br"
+          placeholder="voce@onhausimob.com.br"
           {...register("email")}
         />
         {errors.email && <p className="text-xs text-status-danger">{errors.email.message}</p>}

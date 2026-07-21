@@ -1,32 +1,21 @@
-// PLACEHOLDER — verificar contra o HTML real do site da On'Haus antes de
-// usar em produção. Como o domínio real não foi informado, estes seletores
-// são um ponto de partida razoável (padrões comuns em sites de imobiliária)
-// e devem ser ajustados assim que o HTML real puder ser inspecionado — sem
-// tocar no resto do pipeline (fetch-html.ts, parser.ts, normalize.ts).
-export const ONHAUS_SELECTORS = {
-  listingCardLink: "a.property-card, a[href*='/imovel/'], a[href*='/imoveis/']",
-  pagination: {
-    nextPageLink: "a[rel='next'], .pagination .next a, a.next-page",
-  },
-  detail: {
-    title: "h1",
-    code: "[data-code], .property-code, .codigo-imovel",
-    description: ".property-description, #descricao, .descricao",
-    price: ".property-price, [data-price], .preco",
-    condominiumFee: "[data-condominium], .condominio",
-    iptu: "[data-iptu], .iptu",
-    address: ".property-address, [data-address], .endereco",
-    neighborhood: "[data-neighborhood], .bairro",
-    city: "[data-city], .cidade",
-    bedrooms: "[data-bedrooms], .dormitorios",
-    suites: "[data-suites], .suites",
-    bathrooms: "[data-bathrooms], .banheiros",
-    parkingSpaces: "[data-parking], .vagas",
-    privateArea: "[data-private-area], .area-privativa",
-    totalArea: "[data-total-area], .area-total",
-    mainImage: "meta[property='og:image']",
-    gallery: ".property-gallery img, .gallery img, .fotos img",
-    latitude: "[data-lat]",
-    longitude: "[data-lng]",
-  },
+// Config de extração do site real da On'Haus (onhausimob.com.br).
+// Site Next.js (App Router). Cada página de imóvel embute dois blocos de
+// dados estruturados que combinamos na extração:
+// 1) um objeto JSON plano (id/code/category/price/bedrooms/suites/etc.) no
+//    flight stream, escapado como string — é a fonte mais completa
+//    (categoria, condomínio, IPTU, suítes, cidade/bairro separados);
+// 2) um <script type="application/ld+json"> schema.org RealEstateListing,
+//    JSON válido direto no HTML — usado para geo (lat/lng), endereço e
+//    galeria de fotos, que não vêm no objeto plano.
+export const ONHAUS_SCRAPER_CONFIG = {
+  searchPath: "/imoveis?negocio=comprar",
+  pageParam: "pagina",
+  // Links de imóvel na busca: href="/imoveis/<slug>-<codigo>" (só path, sem querystring).
+  listingLinkPattern: /href="(\/imoveis\/[a-z0-9-]+-\d+)"/gi,
 } as const;
+
+/** Extrai o código numérico do imóvel a partir da URL de detalhe (sufixo). */
+export function extractCodeFromUrl(url: string): string | undefined {
+  const match = url.match(/-(\d+)\/?$/);
+  return match?.[1];
+}
