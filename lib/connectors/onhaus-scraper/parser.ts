@@ -32,26 +32,42 @@ export type OnhausParsedListing = {
   ld?: OnhausJsonLd;
 };
 
+// O Next.js entrega o flight stream em vários `self.__next_f.push([1,"..."])`
+// e, quando o payload é grande, um mesmo objeto pode ficar partido entre dois
+// pushes consecutivos — juntamos todos os pedaços antes de procurar qualquer
+// coisa, senão o meio do JSON some no corte entre um <script> e o próximo.
+const FLIGHT_CHUNK_PATTERN = /self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)/g;
+
+function reconstructFlightStream(html: string): string {
+  let text = "";
+  for (const match of html.matchAll(FLIGHT_CHUNK_PATTERN)) {
+    try {
+      text += JSON.parse(match[1]);
+    } catch {
+      // pedaço não é uma string JSON válida (binário/ref) — ignora e segue.
+    }
+  }
+  return text;
+}
+
 /** Extrai o objeto JSON plano do imóvel (escapado dentro do flight stream do
  * Next.js), ancorado pelo código do imóvel para não pegar imóveis
  * relacionados que aparecem mais adiante na mesma página. */
-function extractRawPropertyObject(html: string, code: string): RawPropertyObject | undefined {
-  const codeToken = `\\"code\\":\\"${code}\\"`;
-  const codeIdx = html.indexOf(codeToken);
+function extractRawPropertyObject(flightStream: string, code: string): RawPropertyObject | undefined {
+  const codeToken = `"code":"${code}"`;
+  const codeIdx = flightStream.indexOf(codeToken);
   if (codeIdx < 0) return undefined;
 
-  const objStart = html.lastIndexOf('{\\"id\\":\\"', codeIdx);
+  const objStart = flightStream.lastIndexOf('{"id":"', codeIdx);
   if (objStart < 0) return undefined;
 
-  const tail = html.slice(codeIdx, codeIdx + 5_000);
-  const featuredMatch = tail.match(/,\\"featured\\":(?:true|false)\}/);
+  const tail = flightStream.slice(codeIdx, codeIdx + 5_000);
+  const featuredMatch = tail.match(/,"featured":(?:true|false)\}/);
   if (!featuredMatch || featuredMatch.index === undefined) return undefined;
   const objEnd = codeIdx + featuredMatch.index + featuredMatch[0].length;
 
-  const escapedWindow = html.slice(objStart, objEnd);
   try {
-    const unescaped = JSON.parse(`"${escapedWindow}"`);
-    return JSON.parse(unescaped);
+    return JSON.parse(flightStream.slice(objStart, objEnd));
   } catch {
     return undefined;
   }
@@ -77,7 +93,7 @@ function extractJsonLd(html: string): OnhausJsonLd | undefined {
 
 export function parseOnhausListingHtml(url: string, html: string): OnhausParsedListing {
   const code = extractCodeFromUrl(url);
-  const raw = code ? extractRawPropertyObject(html, code) : undefined;
+  const raw = code ? extractRawPropertyObject(reconstructFlightStream(html), code) : undefined;
   const ld = extractJsonLd(html);
   return { url, raw, ld };
 }
