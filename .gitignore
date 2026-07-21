@@ -42,3 +42,6 @@ next-env.d.ts
 
 # projeto separado (Vite/React), não faz parte do On'Haus Radar — mantido à parte
 /radar-imobiliario/
+
+.vercel
+.env*
